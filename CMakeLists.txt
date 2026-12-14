@@ -32,7 +32,9 @@ enable_testing()
 
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
-pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+if(NOT APPLE)
+  pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+endif()
 pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
 pkg_check_modules(FREETYPE REQUIRED IMPORTED_TARGET freetype2)
 # The editor hosts are X11 today.  macOS builds the portable subset (DSP,
@@ -265,6 +267,7 @@ endif()  # APPLE / SUITE_X11
 # ---------------------------------------------------------------------------
 set(LV2_BUNDLE_DIR "${CMAKE_BINARY_DIR}/lv2/suite-rack.lv2")
 
+if(NOT APPLE)
 add_library(suite_rack_lv2 MODULE src/lv2/rack_lv2.cpp)
 target_include_directories(suite_rack_lv2 PRIVATE "${CMAKE_SOURCE_DIR}/src")
 target_link_libraries(suite_rack_lv2 PRIVATE PkgConfig::LV2)
@@ -276,6 +279,7 @@ set_target_properties(suite_rack_lv2 PROPERTIES
   PREFIX ""
   OUTPUT_NAME "suite_rack"
   LIBRARY_OUTPUT_DIRECTORY "${LV2_BUNDLE_DIR}")
+endif()
 
 if(SUITE_X11)
 add_library(suite_rack_lv2_ui MODULE src/ui/lv2_ui.cpp ${RACK_UI_SOURCES})
@@ -319,7 +323,9 @@ add_custom_target(dist
   COMMENT "Packing suite-rack-${PROJECT_VERSION}")
 endif()  # SUITE_X11
 
-install(TARGETS suite_rack_lv2 LIBRARY DESTINATION "${LV2_DIR}/suite-rack.lv2")
+if(NOT APPLE)
+  install(TARGETS suite_rack_lv2 LIBRARY DESTINATION "${LV2_DIR}/suite-rack.lv2")
+endif()
 if(SUITE_X11)
   install(TARGETS suite_rack_lv2_ui
           LIBRARY DESTINATION "${LV2_DIR}/suite-rack.lv2")
