@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.53.0 — 2026-12-14
+
+- Compressor modules updated from hearth-dsp 0.5.0: the 76Blue/76Black FET,
+  2A/3A optical and Xpress models carry the RELIC- and UAD-informed tuning,
+  corrected 76 attack/release direction and ALL slope, and the reworked
+  Xpress clean/Dist 2/Dist 3 voices. Model trims stay level-matched at noon.
+
 ## 0.52.0 — 2026-11-19
 
 - New **Meter** module: a pass-through rack unit that measures the signal
