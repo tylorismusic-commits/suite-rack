@@ -13,6 +13,7 @@
 #include "module_ids.hpp"
 #include "meter_module.hpp"
 #include "module_map.hpp"
+#include "eqsuite_module.hpp"
 #include "multiband_comp.hpp"
 
 namespace rack {
@@ -46,7 +47,7 @@ public:
     for (auto& ember : ember_) ember.prepare(sr_);
     for (auto& tame : tame_) tame.prepare(sr_);
     for (auto& eq510 : eq510_) eq510.prepare(sr_);
-    for (auto& pultec : pultec_) pultec.prepare(sr_);
+    for (auto& eqSuite : eqSuite_) eqSuite.prepare(sr_);
     for (auto& classic : classicLimiter_) classic.prepare(sr_);
     for (auto& tape : tapeHead_) tape.prepare(sr_);
     for (auto& tube : tubeDriver_) tube.prepare(sr_);
@@ -110,7 +111,7 @@ public:
       ember_[i].setControls(emberControlsFrom(c.slot[i]));
       tame_[i].setControls(tameControlsFrom(c.slot[i]));
       eq510_[i].setControls(eq510ControlsFrom(c.slot[i]));
-      pultec_[i].setControls(pultecControlsFrom(c.slot[i]));
+      eqSuite_[i].setControls(c.slot[i]);
       classicLimiter_[i].setControls(classicLimiterControlsFrom(c.slot[i]));
       tapeHead_[i].setControls(tapeHeadControlsFrom(c.slot[i]));
       tubeDriver_[i].setControls(tubeDriverControlsFrom(c.slot[i]));
@@ -205,7 +206,14 @@ public:
             eq510_[s].process(l, r);
             break;
           case ModuleId::Pultec:
-            pultec_[s].process(l, r);
+          case ModuleId::EqGraphic10:
+          case ModuleId::EqConsoleG:
+          case ModuleId::EqClassic3Band:
+          case ModuleId::EqAirEq:
+          case ModuleId::EqConsole4Band:
+          case ModuleId::EqStepped3Band:
+          case ModuleId::EqParallelPassive:
+            eqSuite_[s].process(l, r);
             break;
           case ModuleId::JcClassicLimiter:
             classicLimiter_[s].process(l, r);
@@ -449,7 +457,7 @@ public:
     for (auto& ember : ember_) ember.reset();
     for (auto& tame : tame_) tame.reset();
     for (auto& eq510 : eq510_) eq510.reset();
-    for (auto& pultec : pultec_) pultec.reset();
+    for (auto& eqSuite : eqSuite_) eqSuite.reset();
     for (auto& classic : classicLimiter_) classic.reset();
     for (auto& tape : tapeHead_) tape.reset();
     for (auto& tube : tubeDriver_) tube.reset();
@@ -532,7 +540,7 @@ private:
   hdsp::modules::Ember ember_[kSlotCount];
   hdsp::modules::Tame tame_[kSlotCount];
   hdsp::modules::Eq510 eq510_[kSlotCount];
-  hdsp::modules::Pultec pultec_[kSlotCount];
+  EqSuiteModule eqSuite_[kSlotCount];
   hdsp::modules::ClassicLimiter classicLimiter_[kSlotCount];
   hdsp::modules::TapeHead tapeHead_[kSlotCount];
   hdsp::modules::TubeDriver tubeDriver_[kSlotCount];

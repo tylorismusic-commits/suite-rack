@@ -22,7 +22,7 @@
         foaf:homepage <https://github.com/tylorismusic-commits/suite-rack> ;
     ] ;
     doap:homepage <https://github.com/tylorismusic-commits/suite-rack> ;
-    lv2:minorVersion 53 ;
+    lv2:minorVersion 54 ;
     lv2:microVersion 0 ;
     lv2:binary <suite_rack.so> ;
     rdfs:seeAlso <manifest.ttl> ;
@@ -95,7 +95,7 @@
         lv2:name "Module" ;
         lv2:default 1 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -151,7 +151,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -171,7 +171,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot1> ;
     ] ,
     [
@@ -335,7 +342,7 @@
         lv2:name "Module" ;
         lv2:default 5 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -391,7 +398,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -411,7 +418,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot2> ;
     ] ,
     [
@@ -575,7 +589,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -631,7 +645,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -651,7 +665,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot3> ;
     ] ,
     [
@@ -815,7 +836,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -871,7 +892,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -891,7 +912,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot4> ;
     ] ,
     [
@@ -1055,7 +1083,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -1111,7 +1139,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -1131,7 +1159,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot5> ;
     ] ,
     [
@@ -1295,7 +1330,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 74 ;
+        lv2:maximum 81 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -1351,7 +1386,7 @@
             [ rdf:value 51 ; rdfs:label "Ember" ] ,
             [ rdf:value 52 ; rdfs:label "Tame" ] ,
             [ rdf:value 53 ; rdfs:label "510 EQ" ] ,
-            [ rdf:value 54 ; rdfs:label "Pultec" ] ,
+            [ rdf:value 54 ; rdfs:label "Passive Program" ] ,
             [ rdf:value 55 ; rdfs:label "Classic Limiter" ] ,
             [ rdf:value 56 ; rdfs:label "Tape Head" ] ,
             [ rdf:value 57 ; rdfs:label "Tube Driver" ] ,
@@ -1371,7 +1406,14 @@
             [ rdf:value 71 ; rdfs:label "Hybrid EQ" ] ,
             [ rdf:value 72 ; rdfs:label "Custom EQ" ] ,
             [ rdf:value 73 ; rdfs:label "MB Comp" ] ,
-            [ rdf:value 74 ; rdfs:label "Meter" ] ;
+            [ rdf:value 74 ; rdfs:label "Meter" ] ,
+            [ rdf:value 75 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 76 ; rdfs:label "Console G" ] ,
+            [ rdf:value 77 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot6> ;
     ] ,
     [

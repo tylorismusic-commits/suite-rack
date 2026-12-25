@@ -61,3 +61,14 @@ biquads, envelopes, true-peak detection, oversampling, the ratio ladder and the
 shared processor modules: EQ, compressor (FET/optical/VCA), colour, gate,
 transient, clip and de-esser. Suite Rack consumes them as a git submodule. See
 `third_party/hearth-dsp/THIRD_PARTY_NOTICES.md` for algorithm provenance.
+
+## EQ Suite models
+
+The eight EQ Suite equaliser models under `src/eqsuite/dsp` are vendored
+from the EQ Suite repository (same author, GPL-3.0-or-later) so Suite Rack
+uses the exact same DSP as the standalone plugin. The Passive Program model
+is a wave-digital-filter port of the published passive program EQ schematic;
+its component values, topology and simulation response tables come from the
+open-source *EQP-WDF-1A* project by Alberto Barrera (Music Technology Group,
+Universitat Pompeu Fabra), GPL-3.0-or-later:
+<https://github.com/ABSounds/EQP-WDF-1A>.

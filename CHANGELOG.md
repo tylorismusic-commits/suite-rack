@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.54.0 — 2026-12-25
+
+- Integrated the eight EQ Suite hardware-accurate EQ models as rack modules:
+  Graphic 10, Passive Program, Console G, Classic 3-Band, AIR EQ, Console
+  4-Band, Stepped 3-Band and Parallel Passive (sources shown as EQ Suite in the
+  browser/About page).
+- Replaced the old simple Pultec module with the EQ Suite Passive Program
+  model: the exact passive boost/cut WDF network, including the low boost+cut
+  "trick" and independent high-cut shelf, now runs in Suite Rack.
+- Compact rack control sets expose the key hardware controls within the
+  12-control slot limit; 12-control EQ modules use the readable horizontal
+  fader layout.
+- Fixed dense knob-row label/value overlap in slot cards.
+
 ## 0.53.0 — 2026-12-14
 
 - Compressor modules updated from hearth-dsp 0.5.0: the 76Blue/76Black FET,

@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "eqsuite/dsp/mapping.hpp"
 #include "modules.hpp"
 #include "params.hpp"
 
@@ -330,6 +331,133 @@ inline std::string formatControlValue(const ModuleDesc& module,
         std::snprintf(buf, sizeof(buf), "%.0f ms", ms);
       return buf;
     }
+    case ControlFormat::EqGain16Db:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", (v - 0.5f) * 32.0f);
+      return buf;
+    case ControlFormat::EqGain17Db:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", (v - 0.5f) * 34.0f);
+      return buf;
+    case ControlFormat::EqGain18Db:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", (v - 0.5f) * 36.0f);
+      return buf;
+    case ControlFormat::EqGain20Db:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", (v - 0.5f) * 40.0f);
+      return buf;
+    case ControlFormat::EqMaagDb:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", eqs::maagGainDb(v));
+      return buf;
+    case ControlFormat::EqAirBoostDb:
+      std::snprintf(buf, sizeof(buf), "%.1f dB", eqs::maagAirGainDb(v));
+      return buf;
+    case ControlFormat::EqMppGainDb:
+      std::snprintf(buf, sizeof(buf), "%.1f dB", eqs::mppGainDb(v));
+      return buf;
+    case ControlFormat::EqPultecLowBoostDb:
+      std::snprintf(buf, sizeof(buf), "+%.1f dB", eqs::pultecLowBoostDb(v * 10.0f));
+      return buf;
+    case ControlFormat::EqPultecLowCutDb: {
+      const float db = eqs::pultecLowCutDb(v * 10.0f);
+      if (db <= 0.0005f) {
+        std::snprintf(buf, sizeof(buf), "0.0 dB");
+      } else {
+        std::snprintf(buf, sizeof(buf), "-%.1f dB", db);
+      }
+      return buf;
+    }
+    case ControlFormat::EqPultecHighCutDb: {
+      const float db = eqs::pultecHighCutDb(v * 10.0f);
+      if (db <= 0.0005f) {
+        std::snprintf(buf, sizeof(buf), "0.0 dB");
+      } else {
+        std::snprintf(buf, sizeof(buf), "-%.1f dB", db);
+      }
+      return buf;
+    }
+    case ControlFormat::EqPultecHighBoostDb:
+      std::snprintf(buf, sizeof(buf), "+%.1f dB",
+                    eqs::pultecHighBoostDb(v * 10.0f, 0.0f));
+      return buf;
+    case ControlFormat::EqConsoleLfHz: {
+      const float hz = eqs::sslLfFreq(v);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::EqConsoleLmfHz: {
+      const float hz = eqs::sslLmfFreq(v, false);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::EqConsoleHmfHz: {
+      const float hz = eqs::sslHmfFreq(v, false);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::EqConsoleHfHz: {
+      const float hz = eqs::sslHfFreq(v);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::EqConsoleQ:
+      std::snprintf(buf, sizeof(buf), "%.2f", eqs::sslMidQ(v));
+      return buf;
+    case ControlFormat::EqConsoleMidGainDb:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", (v - 0.5f) * 30.0f);
+      return buf;
+    case ControlFormat::EqConsoleHpf: {
+      const float hz = eqs::sslHpfFreq(v);
+      if (hz <= 0.0f) return "Off";
+      std::snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+      return buf;
+    }
+    case ControlFormat::EqConsoleLpf: {
+      const float hz = eqs::sslLpfFreq(v);
+      if (hz <= 0.0f) return "Off";
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::Eq88LfHz: {
+      const float hz = eqs::n88rLfFreq(v);
+      std::snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+      return buf;
+    }
+    case ControlFormat::Eq88LmfHz: {
+      const float hz = eqs::n88rLmfFreq(v);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::Eq88HmfHz: {
+      const float hz = eqs::n88rHmfFreq(v);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::Eq88HfHz: {
+      const float hz = eqs::n88rHfFreq(v);
+      std::snprintf(buf, sizeof(buf), hz >= 1000.0f ? "%.2g kHz" : "%.0f Hz",
+                    hz >= 1000.0f ? hz * 0.001f : hz);
+      return buf;
+    }
+    case ControlFormat::Eq88Q:
+      std::snprintf(buf, sizeof(buf), "%.2f", eqs::n88rMidQ(v));
+      return buf;
+    case ControlFormat::Eq88Hpf: {
+      const float hz = eqs::n88rHpfFreq(v);
+      if (hz <= 0.0f) return "Off";
+      std::snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+      return buf;
+    }
+    case ControlFormat::Eq88Lpf: {
+      const float hz = eqs::n88rLpfFreq(v);
+      if (hz <= 0.0f) return "Off";
+      std::snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+      return buf;
+    }
   }
   std::snprintf(buf, sizeof(buf), "%.2f", v);
   return buf;
@@ -374,7 +502,27 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
             shared.get(slotParam(slot, kSlotOffsetType)) + 0.5);
         const ModuleDesc* module = moduleDesc(type);
         const ControlDesc* desc = controlFor(*module, control);
-        if (desc) return formatControlValue(*module, *desc, value);
+        if (desc) {
+          char eqbuf[48];
+          if (module->id == ModuleId::Pultec && desc->param == 3) {
+            const float bw = static_cast<float>(shared.get(
+                slotParam(slot, kSlotOffsetC0 + 7)));
+            const float db = eqs::pultecHighBoostDb(
+                static_cast<float>(value) * 10.0f, bw);
+            std::snprintf(eqbuf, sizeof(eqbuf), "+%.1f dB", db);
+            return eqbuf;
+          }
+          if (module->id == ModuleId::EqConsoleG &&
+              (desc->param == 3 || desc->param == 6)) {
+            const int qControl = desc->param == 3 ? 4 : 7;
+            const float q = static_cast<float>(shared.get(
+                slotParam(slot, kSlotOffsetC0 + qControl)));
+            const float db = eqs::sslMidGainDb(static_cast<float>(value), q);
+            std::snprintf(eqbuf, sizeof(eqbuf), "%+.1f dB", db);
+            return eqbuf;
+          }
+          return formatControlValue(*module, *desc, value);
+        }
       }
     }
   }
@@ -516,6 +664,18 @@ inline bool isFrequencyFormat(ControlFormat format) {
     case ControlFormat::HybridLowFreq:
     case ControlFormat::HybridMidFreq:
     case ControlFormat::HybridHighFreq:
+    case ControlFormat::EqConsoleLfHz:
+    case ControlFormat::EqConsoleLmfHz:
+    case ControlFormat::EqConsoleHmfHz:
+    case ControlFormat::EqConsoleHfHz:
+    case ControlFormat::EqConsoleHpf:
+    case ControlFormat::EqConsoleLpf:
+    case ControlFormat::Eq88LfHz:
+    case ControlFormat::Eq88LmfHz:
+    case ControlFormat::Eq88HmfHz:
+    case ControlFormat::Eq88HfHz:
+    case ControlFormat::Eq88Hpf:
+    case ControlFormat::Eq88Lpf:
       return true;
     default:
       return false;
@@ -621,6 +781,28 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
 
   double v = 0.0;
   std::string suffix;
+  if (desc && module && id >= P_SLOT0_TYPE) {
+    const int slot = static_cast<int>((id - P_SLOT0_TYPE) / kSlotStride);
+    if (parseNumberText(text, &v, &suffix)) {
+      const bool dbSuffix = suffix.empty() || suffix == "db";
+      if (dbSuffix && module->id == ModuleId::Pultec && desc->param == 3) {
+        const float bw = static_cast<float>(shared.get(
+            slotParam(slot, kSlotOffsetC0 + 7)));
+        const float maxDb = eqs::pultecHighMaxDb(bw);
+        *out = std::clamp(static_cast<double>(v / maxDb), 0.0, 1.0);
+        return true;
+      }
+      if (dbSuffix && module->id == ModuleId::EqConsoleG &&
+          (desc->param == 3 || desc->param == 6)) {
+        const int qControl = desc->param == 3 ? 4 : 7;
+        const float q = static_cast<float>(shared.get(
+            slotParam(slot, kSlotOffsetC0 + qControl)));
+        const double span = 2.0 * (15.0 + 5.0 * q);
+        *out = std::clamp(v / span + 0.5, 0.0, 1.0);
+        return true;
+      }
+    }
+  }
   if (!parseNumberText(text, &v, &suffix)) {
     if (desc && desc->labels.count > 0) {
       const int choice =
@@ -797,6 +979,65 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
         break;
       case ControlFormat::HybridHighBoost: v = v / 18.0; break;
       case ControlFormat::HybridHighAtten: v = -v / 18.0; break;
+      case ControlFormat::EqGain16Db: v = v / 32.0 + 0.5; break;
+      case ControlFormat::EqGain17Db: v = v / 34.0 + 0.5; break;
+      case ControlFormat::EqGain18Db: v = v / 36.0 + 0.5; break;
+      case ControlFormat::EqGain20Db: v = v / 40.0 + 0.5; break;
+      case ControlFormat::EqMaagDb:
+        v = v < 0.0 ? 0.5 + v / 9.0 : 0.5 + v / 30.0;
+        break;
+      case ControlFormat::EqAirBoostDb: v = v / 20.0; break;
+      case ControlFormat::EqMppGainDb: v = v / 20.0; break;
+      case ControlFormat::EqPultecLowBoostDb: v = v / 13.5; break;
+      case ControlFormat::EqPultecLowCutDb: v = -v / 17.5; break;
+      case ControlFormat::EqPultecHighCutDb: v = -v / 16.0; break;
+      case ControlFormat::EqPultecHighBoostDb: v = v / 18.0; break;
+      case ControlFormat::EqConsoleLfHz:
+        v = std::log(std::max(v, 30.0) / 30.0) / std::log(15.0);
+        break;
+      case ControlFormat::EqConsoleLmfHz:
+        v = std::log(std::max(v, 200.0) / 200.0) / std::log(12.5);
+        break;
+      case ControlFormat::EqConsoleHmfHz:
+        v = std::log(std::max(v, 600.0) / 600.0) / std::log(7000.0 / 600.0);
+        break;
+      case ControlFormat::EqConsoleHfHz:
+        v = std::log(std::max(v, 1500.0) / 1500.0) /
+            std::log(16000.0 / 1500.0);
+        break;
+      case ControlFormat::EqConsoleQ:
+        v = std::log(std::max(v, 0.1) / 0.1) / std::log(35.0);
+        break;
+      case ControlFormat::EqConsoleMidGainDb: v = v / 30.0 + 0.5; break;
+      case ControlFormat::EqConsoleHpf:
+        v = std::log(std::max(v, 16.0) / 16.0) / std::log(350.0 / 16.0);
+        break;
+      case ControlFormat::EqConsoleLpf:
+        v = std::log(std::max(v, 3000.0) / 3000.0) /
+            std::log(22000.0 / 3000.0);
+        break;
+      case ControlFormat::Eq88LfHz:
+        v = std::log(std::max(v, 33.0) / 33.0) / std::log(440.0 / 33.0);
+        break;
+      case ControlFormat::Eq88LmfHz:
+        v = std::log(std::max(v, 120.0) / 120.0) / std::log(2000.0 / 120.0);
+        break;
+      case ControlFormat::Eq88HmfHz:
+        v = std::log(std::max(v, 800.0) / 800.0) / std::log(9000.0 / 800.0);
+        break;
+      case ControlFormat::Eq88HfHz:
+        v = std::log(std::max(v, 1500.0) / 1500.0) /
+            std::log(18000.0 / 1500.0);
+        break;
+      case ControlFormat::Eq88Q:
+        v = std::log(std::max(v, 0.3) / 0.3) / std::log(7.0 / 0.3);
+        break;
+      case ControlFormat::Eq88Hpf:
+        v = std::log(std::max(v, 30.0) / 30.0) / std::log(10.0);
+        break;
+      case ControlFormat::Eq88Lpf:
+        v = std::log(std::max(v, 1500.0) / 1500.0) / std::log(12.0);
+        break;
       default: break;
     }
     if (desc->toggled) v = v > 0.5 ? 1.0 : 0.0;

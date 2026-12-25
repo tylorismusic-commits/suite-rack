@@ -4,7 +4,7 @@
 
 namespace rack {
 constexpr int kVersionMajor = 0;
-constexpr int kVersionMinor = 53;
+constexpr int kVersionMinor = 54;
 constexpr int kVersionMicro = 0;
-constexpr const char* kVersion = "0.53.0";
+constexpr const char* kVersion = "0.54.0";
 } // namespace rack

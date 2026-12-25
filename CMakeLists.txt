@@ -26,7 +26,9 @@ set(HEARTH_DSP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/hearth-dsp"
 if(NOT EXISTS "${HEARTH_DSP_DIR}/include/hdsp/hdsp.hpp")
   message(FATAL_ERROR "hearth-dsp not found at ${HEARTH_DSP_DIR}")
 endif()
-include_directories("${HEARTH_DSP_DIR}/include")
+include_directories("${HEARTH_DSP_DIR}/include"
+  "${CMAKE_SOURCE_DIR}/src"
+  "${CMAKE_SOURCE_DIR}/src/eqsuite")
 
 enable_testing()
 

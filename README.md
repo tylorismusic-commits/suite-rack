@@ -1,6 +1,6 @@
 # Suite Rack
 
-**Status: 0.53.0 — 73 modules, CLAP + LV2, external side-chain, presets, typed values.**
+**Status: 0.54.0 — 81 modules, CLAP + LV2, external side-chain, presets, typed values.**
 More factory module presets are next.
 
 A virtual 500 series mix rack in the Suite visual language: six serial slots, each
@@ -56,7 +56,11 @@ standalone plugins remain the full versions.
 
 ![Suite Rack — Tame](docs/rack-tame.png)
 
-![Suite Rack — 510 and Pultec](docs/rack-eq-extra.png)
+![Suite Rack — 510 and Passive Program](docs/rack-eq-extra.png)
+
+![Suite Rack — EQ Suite models](docs/rack-eq-suite.png)
+
+![Suite Rack — more EQ Suite models](docs/rack-eq-suite-b.png)
 
 ![Suite Rack — Classic Limiter](docs/rack-jclones.png)
 
@@ -116,6 +120,9 @@ standalone plugins remain the full versions.
 - **Drum Suite** — Transient, Clip, Bleed Out gate
 - **Trowel** — Smoothing, Tame
 - **Suite Channel** — 4K EQ, Gate/Ducker
+- **EQ Suite** — Graphic 10, Passive Program (wave-digital-filter passive
+  boost/cut EQ), Console G, Classic 3-Band, AIR EQ, Console 4-Band,
+  Stepped 3-Band and Parallel Passive
 - **Hearth** — Hearth EQ, Hearth Comp
 - **Adhesive** — Glue, Reel
 - **Brick / Mastering Suite** — Peak Limiter, Tilt, Density
@@ -124,6 +131,13 @@ standalone plugins remain the full versions.
 - **JClones** — 16 neutral-named ports, including L2, Classic Limiter, Hyrax,
   O3, Modern Limiter, RS-124, VBL, CL-1B, LMC-1, Bloom, Fattener, AC-1,
   Tape Head, DuTape, Tube Driver and DaTube
+
+The **EQ Suite** entries carry the full EQ Suite filter maths into the rack:
+Proportional-Q graphic bands, the exact passive program boost/cut network
+(including the resonant low boost+cut lift-and-dip behaviour), the console
+and classic band laws, the extended AIR shelf, stepped 900-series style
+bands and parallel passive non-stacking. Rack modules expose a compact
+500-series control subset of each full EQ Suite model.
 
 **New extras:**
 
@@ -201,7 +215,9 @@ the 500-series format; Cleanup is the lightweight repair representative.
   De-Ess, Density, Bleed Out, Peak Limiter, Image, Crush, Filter, Motion, Sub,
   Double, Dynamic EQ, Multiband, Rider, Cleanup, four reverbs, four delays and
   four modulation modules, Hearth Comp, Glue, Xpress, Digital, Molot, Red,
-  Reel, Ember, Tame, 510 EQ, Pultec, Classic Limiter, Tape Head, Tube Driver,
+  Reel, Ember, Tame, 510 EQ, Passive Program, Graphic 10, Console G, Classic
+  3-Band, AIR EQ, Console 4-Band, Stepped 3-Band, Parallel Passive,
+  Classic Limiter, Tape Head, Tube Driver,
   DaTube, Fattener, AC-1, LMC-1, Modern Limiter, Hyrax, RS-124, CL-1B, DuTape,
   VBL, L2, O3, Bloom, Hybrid EQ and Custom EQ.
 - Serial engine and per-slot meters in place; every module is swept at 48 kHz

@@ -82,6 +82,13 @@ enum class ModuleId : int {
   CustomEq,
   MultibandComp,
   Meter,
+  EqGraphic10,
+  EqConsoleG,
+  EqClassic3Band,
+  EqAirEq,
+  EqConsole4Band,
+  EqStepped3Band,
+  EqParallelPassive,
   Count
 };
 
@@ -98,11 +105,12 @@ inline constexpr const char* kModuleLabels[] = {
     "Spring",    "Digital",  "Tape",     "Analog",    "Ping-Pong",
     "Chorus",    "Flanger",  "Phaser",   "Dimension", "Hearth Comp",
     "Glue",      "Xpress",   "Digital",  "Molot",    "Red",
-    "Reel",      "Ember",    "Tame",     "510 EQ",   "Pultec",
+    "Reel",      "Ember",    "Tame",     "510 EQ",   "Passive Program",
     "Classic Limiter", "Tape Head", "Tube Driver", "DaTube", "Fattener",
     "AC-1",      "LMC-1",    "Modern Limiter", "Hyrax",
     "Bloom",     "RS-124",   "CL-1B",   "DuTape",   "VBL",      "L2",       "O3",       "Hybrid EQ", "Custom EQ", "MB Comp",
-    "Meter",
+    "Meter",     "Graphic 10", "Console G", "Classic 3-Band", "AIR EQ",
+    "Console 4-Band", "Stepped 3-Band", "Parallel Passive",
 };
 
 static_assert(sizeof(kModuleLabels) / sizeof(kModuleLabels[0]) == kModuleCount,
@@ -553,11 +561,90 @@ constexpr double defaultControlValue(ModuleId id, int control) noexcept {
       }
     case ModuleId::Pultec:
       switch (control) {
-        case 0: return 0.00;  // Low boost
-        case 1: return 0.00;  // Low atten
-        case 2: return 0.00;  // High boost
-        case 3: return 0.00;  // High atten
-        case 4: return 0.50;  // Bandwidth
+        case 0: return 0.00;              // Low boost
+        case 1: return 2.0 / 3.0;         // Low frequency 60 Hz
+        case 2: return 0.00;              // Low atten
+        case 3: return 0.00;              // High boost
+        case 4: return 0.50;              // High frequency 8 kHz
+        case 5: return 0.00;              // High atten
+        case 6: return 1.00;              // Atten select 20 kHz
+        case 7: return 0.35;              // Bandwidth
+        default: return 0.50;
+      }
+    case ModuleId::EqGraphic10:
+      return 0.50;
+    case ModuleId::EqConsoleG:
+      switch (control) {
+        case 0: return 0.40;  // LF frequency
+        case 1: return 0.50;  // LF gain
+        case 2: return 0.35;  // LMF frequency
+        case 3: return 0.50;  // LMF gain
+        case 4: return 0.50;  // LMF Q
+        case 5: return 0.40;  // HMF frequency
+        case 6: return 0.50;  // HMF gain
+        case 7: return 0.50;  // HMF Q
+        case 8: return 0.50;  // HF frequency
+        case 9: return 0.50;  // HF gain
+        case 10: return 0.00; // HPF off
+        case 11: return 0.00; // LPF off
+        default: return 0.50;
+      }
+    case ModuleId::EqClassic3Band:
+      switch (control) {
+        case 0: return 0.00;      // HPF off
+        case 1: return 2.0 / 3.0; // Low frequency 110 Hz
+        case 2: return 0.50;      // Low gain
+        case 3: return 0.40;      // Mid frequency 1.6 kHz
+        case 4: return 0.50;      // Mid gain
+        case 5: return 0.50;      // High gain
+        case 6: return 0.00;      // Input transformer off
+        case 7: return 0.35;      // Drive
+        default: return 0.50;
+      }
+    case ModuleId::EqAirEq:
+      switch (control) {
+        case 0: return 0.50;
+        case 1: return 0.50;
+        case 2: return 0.50;
+        case 3: return 0.50;
+        case 4: return 0.50;
+        case 5: return 0.00; // Air gain
+        case 6: return 0.00; // Air band off
+        default: return 0.50;
+      }
+    case ModuleId::EqConsole4Band:
+      switch (control) {
+        case 10: return 0.00; // HPF off
+        case 11: return 0.00; // LPF off
+        default: return 0.50;
+      }
+    case ModuleId::EqStepped3Band:
+      switch (control) {
+        case 0: return 0.50;            // LF frequency 100 Hz
+        case 1: return 0.50;            // LF gain 0 dB
+        case 2: return 1.00;            // LF shelf
+        case 3: return 1.0 / 3.0;       // MF frequency 600 Hz
+        case 4: return 0.50;            // MF gain 0 dB
+        case 5: return 0.50;            // HF frequency 10 kHz
+        case 6: return 0.50;            // HF gain 0 dB
+        case 7: return 1.00;            // HF shelf
+        case 8: return 0.00;            // Band-pass off
+        default: return 0.50;
+      }
+    case ModuleId::EqParallelPassive:
+      switch (control) {
+        case 0: return 0.00; // Band 1 out
+        case 1: return 0.40; // 100 Hz
+        case 2: return 0.00;
+        case 3: return 0.00; // Band 2 out
+        case 4: return 0.50; // 560 Hz
+        case 5: return 0.00;
+        case 6: return 0.00; // Band 3 out
+        case 7: return 0.60; // 2.2 kHz
+        case 8: return 0.00;
+        case 9: return 0.00; // Band 4 out
+        case 10: return 0.70; // 8.2 kHz
+        case 11: return 0.00;
         default: return 0.50;
       }
     case ModuleId::JcClassicLimiter:

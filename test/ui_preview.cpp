@@ -129,12 +129,46 @@ int main(int argc, char** argv) {
   applyModuleDefaults(s, 3, static_cast<int>(ModuleId::Pultec));
   s.set(slotParam(2, kSlotOffsetC0 + 0), 0.65);
   s.set(slotParam(2, kSlotOffsetC0 + 3), 0.20);
-  s.set(slotParam(3, kSlotOffsetC0 + 0), 0.60);
-  s.set(slotParam(3, kSlotOffsetC0 + 1), 0.20);
-  s.set(slotParam(3, kSlotOffsetC0 + 2), 0.50);
+  s.set(slotParam(3, kSlotOffsetC0 + 0), 0.60);  // low boost
+  s.set(slotParam(3, kSlotOffsetC0 + 2), 0.20);  // low atten
+  s.set(slotParam(3, kSlotOffsetC0 + 3), 0.50);  // high boost
+  s.set(slotParam(3, kSlotOffsetC0 + 7), 0.25);  // bandwidth
   state.selectedSlot = 2;
   panel.draw(cr, s, state);
   cairo_surface_write_to_png(surf, (out + "/rack-eq-extra.png").c_str());
+
+  // EQ Suite models in the rack (two rows of six slots).
+  const ModuleId eqRowA[6] = {
+      ModuleId::EqGraphic10, ModuleId::Pultec, ModuleId::EqConsoleG,
+      ModuleId::EqClassic3Band, ModuleId::EqAirEq, ModuleId::EqStepped3Band};
+  for (int i = 0; i < 6; ++i) {
+    applyModuleDefaults(s, i, static_cast<int>(eqRowA[i]));
+  }
+  s.set(slotParam(0, kSlotOffsetC0 + 2), 0.75);   // graphic 125 +6 dB
+  s.set(slotParam(0, kSlotOffsetC0 + 6), 0.25);   // graphic 2k -6 dB
+  s.set(slotParam(1, kSlotOffsetC0 + 0), 0.7);
+  s.set(slotParam(1, kSlotOffsetC0 + 2), 0.3);
+  s.set(slotParam(1, kSlotOffsetC0 + 3), 0.65);
+  s.set(slotParam(5, kSlotOffsetC0 + 1), 0.8);
+  state.selectedSlot = 1;
+  panel.draw(cr, s, state);
+  cairo_surface_write_to_png(surf, (out + "/rack-eq-suite.png").c_str());
+
+  const ModuleId eqRowB[6] = {
+      ModuleId::Pultec, ModuleId::EqConsole4Band, ModuleId::EqParallelPassive,
+      ModuleId::EqGraphic10, ModuleId::EqAirEq, ModuleId::EqConsoleG};
+  for (int i = 0; i < 6; ++i) {
+    applyModuleDefaults(s, i, static_cast<int>(eqRowB[i]));
+  }
+  s.set(slotParam(1, kSlotOffsetC0 + 1), 0.72);
+  s.set(slotParam(1, kSlotOffsetC0 + 4), 0.72);
+  s.set(slotParam(2, kSlotOffsetC0 + 0), 0.5);   // Band 1 boost
+  s.set(slotParam(2, kSlotOffsetC0 + 2), 0.80);
+  s.set(slotParam(2, kSlotOffsetC0 + 4), 0.4);   // Band 2 boost
+  s.set(slotParam(2, kSlotOffsetC0 + 5), 0.55);
+  state.selectedSlot = 2;
+  panel.draw(cr, s, state);
+  cairo_surface_write_to_png(surf, (out + "/rack-eq-suite-b.png").c_str());
   applyModuleDefaults(s, 2, static_cast<int>(ModuleId::JcClassicLimiter));
   applyModuleDefaults(s, 3, static_cast<int>(ModuleId::Limiter));
   state.selectedSlot = 2;

@@ -72,6 +72,44 @@ int main() {
     check(finite(l), "EQ slot stays finite");
   }
   {
+    // Passive Program in the rack uses the EQ Suite WDF model.  With low
+    // boost and low cut both at half at 60 Hz the classic trick gives a lift
+    // at 60 Hz and a dip at 500 Hz instead of cancelling.
+    auto gainAt = [&](float freq, float lowBoost, float lowCut) {
+      Engine e;
+      e.prepare(sr);
+      Controls c;
+      c.slot[0].type = static_cast<int>(ModuleId::Pultec);
+      for (int k = 0; k < kRackControlCount; ++k) {
+        c.slot[0].c[k] = static_cast<float>(
+            defaultControlValue(ModuleId::Pultec, k));
+      }
+      c.slot[0].c[0] = lowBoost;
+      c.slot[0].c[1] = 2.0f / 3.0f; // 60 Hz low selector
+      c.slot[0].c[2] = lowCut;
+      c.slot[1].type = static_cast<int>(ModuleId::Off);
+      e.setControls(c);
+      std::vector<float> dry(n), wet(n);
+      for (int i = 0; i < n; ++i) {
+        dry[i] = wet[i] = 0.15f * std::sin(
+            2.0f * 3.14159265f * freq * i / sr);
+      }
+      Meters m;
+      e.process(wet.data(), wet.data(), n, m);
+      return 20.0 * std::log10(std::max(rms(wet, 12000, n), 1e-9) /
+                               std::max(rms(dry, 12000, n), 1e-9));
+    };
+    const double flat = gainAt(1000.0f, 0.0f, 0.0f);
+    const double lift60 = gainAt(60.0f, 0.5f, 0.5f);
+    const double dip500 = gainAt(500.0f, 0.5f, 0.5f);
+    char label[160];
+    std::snprintf(label, sizeof(label),
+                  "Rack Passive Program matches passive low trick (flat %.2f, 60 Hz %+.2f, 500 Hz %+.2f dB)",
+                  flat, lift60, dip500);
+    check(std::fabs(flat) < 0.5 && lift60 > 4.5 && dip500 < -1.5,
+          label);
+  }
+  {
     Engine e;
     e.prepare(sr);
     Controls c;
@@ -190,6 +228,14 @@ int main() {
         static_cast<int>(ModuleId::JcO3),
         static_cast<int>(ModuleId::HybridEq),
         static_cast<int>(ModuleId::CustomEq),
+        static_cast<int>(ModuleId::EqGraphic10),
+        static_cast<int>(ModuleId::Pultec),
+        static_cast<int>(ModuleId::EqConsoleG),
+        static_cast<int>(ModuleId::EqClassic3Band),
+        static_cast<int>(ModuleId::EqAirEq),
+        static_cast<int>(ModuleId::EqConsole4Band),
+        static_cast<int>(ModuleId::EqStepped3Band),
+        static_cast<int>(ModuleId::EqParallelPassive),
   };
   for (float rate : {48000.0f, 96000.0f}) {
     const int sweepN = rate > 48000.0f ? 24000 : n;

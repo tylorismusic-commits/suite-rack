@@ -95,6 +95,32 @@ enum class ControlFormat {
   HybridHighFreq,
   HybridHighBoost,
   HybridHighAtten,
+  EqGain16Db,
+  EqGain17Db,
+  EqGain18Db,
+  EqGain20Db,
+  EqMaagDb,
+  EqAirBoostDb,
+  EqMppGainDb,
+  EqPultecLowBoostDb,
+  EqPultecLowCutDb,
+  EqPultecHighBoostDb,
+  EqPultecHighCutDb,
+  EqConsoleLfHz,
+  EqConsoleLmfHz,
+  EqConsoleHmfHz,
+  EqConsoleHfHz,
+  EqConsoleQ,
+  EqConsoleMidGainDb,
+  EqConsoleHpf,
+  EqConsoleLpf,
+  Eq88LfHz,
+  Eq88LmfHz,
+  Eq88HmfHz,
+  Eq88HfHz,
+  Eq88Q,
+  Eq88Hpf,
+  Eq88Lpf,
 };
 
 struct ControlDesc {
@@ -380,14 +406,6 @@ inline constexpr ControlDesc kJcClassicLimiterControls[] = {
     {2, "MIX", "Mix", ControlFormat::Percent},
 };
 
-inline constexpr ControlDesc kPultecControls[] = {
-    {0, "LOW BOOST", "Low Boost", ControlFormat::BoostDb},
-    {1, "LOW ATTEN", "Low Attenuation", ControlFormat::BoostDb},
-    {2, "HIGH BOOST", "High Boost", ControlFormat::BoostDb},
-    {3, "HIGH ATTEN", "High Attenuation", ControlFormat::BoostDb},
-    {4, "BANDWIDTH", "Bandwidth", ControlFormat::Percent},
-};
-
 inline constexpr ControlDesc kTameControls[] = {
     {0, "AMOUNT", "Amount", ControlFormat::Percent},
     {1, "FOCUS", "Focus", ControlFormat::Percent},
@@ -630,6 +648,190 @@ inline constexpr ControlDesc kDeEssControls[] = {
     {3, "MIX", "Mix", ControlFormat::Percent},
 };
 
+
+// --- EQ Suite modules ------------------------------------------------------
+
+inline constexpr const char* kGraphic10DbLabels[] = {
+    "-12 dB", "-10 dB", "-8 dB", "-6 dB", "-4 dB", "-2 dB", "0 dB",
+    "+2 dB",  "+4 dB",  "+6 dB", "+8 dB", "+10 dB", "+12 dB"};
+
+inline constexpr ControlDesc kGraphic10Controls[] = {
+    {0, "31", "31 Hz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {1, "63", "63 Hz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {2, "125", "125 Hz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {3, "250", "250 Hz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {4, "500", "500 Hz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {5, "1K", "1 kHz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {6, "2K", "2 kHz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {7, "4K", "4 kHz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {8, "8K", "8 kHz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+    {9, "16K", "16 kHz", ControlFormat::Percent, true,
+     labels(kGraphic10DbLabels)},
+};
+
+inline constexpr const char* kPultecLowFreqRackLabels[] = {
+    "20 Hz", "30 Hz", "60 Hz", "100 Hz"};
+inline constexpr const char* kPultecHighFreqRackLabels[] = {
+    "3 kHz", "4 kHz", "5 kHz", "8 kHz", "10 kHz", "12 kHz", "16 kHz"};
+inline constexpr const char* kPultecHighCutFreqRackLabels[] = {
+    "5 kHz", "10 kHz", "20 kHz"};
+
+inline constexpr ControlDesc kPultecControls[] = {
+    {0, "LOW BOOST", "Low Boost", ControlFormat::EqPultecLowBoostDb},
+    {1, "LOW FREQ", "Low Frequency", ControlFormat::Percent, true,
+     labels(kPultecLowFreqRackLabels)},
+    {2, "LOW ATTEN", "Low Attenuation", ControlFormat::EqPultecLowCutDb},
+    {3, "HIGH BOOST", "High Boost", ControlFormat::EqPultecHighBoostDb},
+    {4, "HIGH FREQ", "High Frequency", ControlFormat::Percent, true,
+     labels(kPultecHighFreqRackLabels)},
+    {5, "HIGH ATTEN", "High Attenuation", ControlFormat::EqPultecHighCutDb},
+    {6, "ATTEN SEL", "High Atten Frequency", ControlFormat::Percent, true,
+     labels(kPultecHighCutFreqRackLabels)},
+    {7, "BANDWIDTH", "High Boost Bandwidth", ControlFormat::Percent},
+};
+
+inline constexpr ControlDesc kConsoleGControls[] = {
+    {0, "LF FREQ", "LF Frequency", ControlFormat::EqConsoleLfHz},
+    {1, "LF GAIN", "LF Gain", ControlFormat::EqGain17Db},
+    {2, "LMF FREQ", "LMF Frequency", ControlFormat::EqConsoleLmfHz},
+    {3, "LMF GAIN", "LMF Gain", ControlFormat::EqConsoleMidGainDb},
+    {4, "LMF Q", "LMF Q", ControlFormat::EqConsoleQ},
+    {5, "HMF FREQ", "HMF Frequency", ControlFormat::EqConsoleHmfHz},
+    {6, "HMF GAIN", "HMF Gain", ControlFormat::EqConsoleMidGainDb},
+    {7, "HMF Q", "HMF Q", ControlFormat::EqConsoleQ},
+    {8, "HF FREQ", "HF Frequency", ControlFormat::EqConsoleHfHz},
+    {9, "HF GAIN", "HF Gain", ControlFormat::EqGain17Db},
+    {10, "HPF", "High-Pass Frequency", ControlFormat::EqConsoleHpf},
+    {11, "LPF", "Low-Pass Frequency", ControlFormat::EqConsoleLpf},
+};
+
+inline constexpr const char* k1073RackHpfLabels[] = {
+    "Off", "50 Hz", "80 Hz", "160 Hz", "300 Hz"};
+inline constexpr const char* k1073RackLowLabels[] = {
+    "35 Hz", "60 Hz", "110 Hz", "220 Hz"};
+inline constexpr const char* k1073RackMidLabels[] = {
+    "360 Hz", "700 Hz", "1.6 kHz", "3.2 kHz", "4.8 kHz", "7.2 kHz"};
+
+inline constexpr ControlDesc kClassic3BandControls[] = {
+    {0, "HPF", "High-Pass Frequency", ControlFormat::Percent, true,
+     labels(k1073RackHpfLabels)},
+    {1, "LOW FREQ", "Low Frequency", ControlFormat::Percent, true,
+     labels(k1073RackLowLabels)},
+    {2, "LOW GAIN", "Low Gain", ControlFormat::EqGain16Db},
+    {3, "MID FREQ", "Mid Frequency", ControlFormat::Percent, true,
+     labels(k1073RackMidLabels)},
+    {4, "MID GAIN", "Mid Gain", ControlFormat::EqGain18Db},
+    {5, "HIGH GAIN", "High Gain", ControlFormat::EqGain16Db},
+    {6, "INPUT XFMR", "Input Transformer", ControlFormat::Percent, true, {},
+     true},
+    {7, "DRIVE", "Transformer Drive", ControlFormat::Percent},
+};
+
+inline constexpr const char* kMaagRackAirLabels[] = {
+    "Off", "2.5 kHz", "5 kHz", "10 kHz", "20 kHz", "40 kHz"};
+
+inline constexpr ControlDesc kAirEqControls[] = {
+    {0, "SUB 10", "Sub 10 Hz", ControlFormat::EqMaagDb},
+    {1, "40", "40 Hz", ControlFormat::EqMaagDb},
+    {2, "160", "160 Hz", ControlFormat::EqMaagDb},
+    {3, "650", "650 Hz", ControlFormat::EqMaagDb},
+    {4, "2.5K", "2.5 kHz", ControlFormat::EqMaagDb},
+    {5, "AIR GAIN", "Air Gain", ControlFormat::EqAirBoostDb},
+    {6, "AIR BAND", "Air Band", ControlFormat::Percent, true,
+     labels(kMaagRackAirLabels)},
+};
+
+inline constexpr ControlDesc kConsole4BandControls[] = {
+    {0, "LF FREQ", "LF Frequency", ControlFormat::Eq88LfHz},
+    {1, "LF GAIN", "LF Gain", ControlFormat::EqGain20Db},
+    {2, "LMF FREQ", "LMF Frequency", ControlFormat::Eq88LmfHz},
+    {3, "LMF GAIN", "LMF Gain", ControlFormat::EqGain20Db},
+    {4, "LMF Q", "LMF Q", ControlFormat::Eq88Q},
+    {5, "HMF FREQ", "HMF Frequency", ControlFormat::Eq88HmfHz},
+    {6, "HMF GAIN", "HMF Gain", ControlFormat::EqGain20Db},
+    {7, "HMF Q", "HMF Q", ControlFormat::Eq88Q},
+    {8, "HF FREQ", "HF Frequency", ControlFormat::Eq88HfHz},
+    {9, "HF GAIN", "HF Gain", ControlFormat::EqGain20Db},
+    {10, "HPF", "High-Pass Frequency", ControlFormat::Eq88Hpf},
+    {11, "LPF", "Low-Pass Frequency", ControlFormat::Eq88Lpf},
+};
+
+inline constexpr const char* k550aRackLfLabels[] = {
+    "30 Hz", "40 Hz", "50 Hz", "100 Hz", "200 Hz", "300 Hz", "400 Hz"};
+inline constexpr const char* k550aRackMfLabels[] = {
+    "200 Hz", "400 Hz", "600 Hz", "800 Hz", "1.5 kHz", "3 kHz", "5 kHz"};
+inline constexpr const char* k550aRackHfLabels[] = {
+    "2.5 kHz", "5 kHz", "7 kHz", "10 kHz", "12.5 kHz", "15 kHz", "20 kHz"};
+inline constexpr const char* k550aRackGainLabels[] = {
+    "-12 dB", "-9 dB", "-6 dB", "-4 dB", "-2 dB", "0 dB",
+    "+2 dB",  "+4 dB", "+6 dB", "+9 dB", "+12 dB"};
+
+inline constexpr ControlDesc kStepped3BandControls[] = {
+    {0, "LF FREQ", "LF Frequency", ControlFormat::Percent, true,
+     labels(k550aRackLfLabels)},
+    {1, "LF GAIN", "LF Gain", ControlFormat::Percent, true,
+     labels(k550aRackGainLabels)},
+    {2, "LF SHELF", "LF Shelf", ControlFormat::Percent, true, {}, true},
+    {3, "MF FREQ", "MF Frequency", ControlFormat::Percent, true,
+     labels(k550aRackMfLabels)},
+    {4, "MF GAIN", "MF Gain", ControlFormat::Percent, true,
+     labels(k550aRackGainLabels)},
+    {5, "HF FREQ", "HF Frequency", ControlFormat::Percent, true,
+     labels(k550aRackHfLabels)},
+    {6, "HF GAIN", "HF Gain", ControlFormat::Percent, true,
+     labels(k550aRackGainLabels)},
+    {7, "HF SHELF", "HF Shelf", ControlFormat::Percent, true, {}, true},
+    {8, "BANDPASS", "50 Hz-15 kHz Band-Pass", ControlFormat::Percent, true, {},
+     true},
+};
+
+inline constexpr const char* kMppRackModeLabels[] = {
+    "Out", "Boost", "Cut"};
+inline constexpr const char* kMppRackLowLabels[] = {
+    "22 Hz", "33 Hz", "47 Hz", "68 Hz", "100 Hz", "150 Hz", "220 Hz",
+    "330 Hz", "470 Hz", "680 Hz", "1 kHz"};
+inline constexpr const char* kMppRackLmLabels[] = {
+    "82 Hz", "120 Hz", "180 Hz", "270 Hz", "390 Hz", "560 Hz", "820 Hz",
+    "1.2 kHz", "1.8 kHz", "2.7 kHz", "3.9 kHz"};
+inline constexpr const char* kMppRackHmLabels[] = {
+    "220 Hz", "330 Hz", "470 Hz", "680 Hz", "1 kHz", "1.5 kHz", "2.2 kHz",
+    "3.3 kHz", "4.7 kHz", "6.8 kHz", "10 kHz"};
+inline constexpr const char* kMppRackHiLabels[] = {
+    "560 Hz", "820 Hz", "1.2 kHz", "1.8 kHz", "2.7 kHz", "3.9 kHz",
+    "5.6 kHz", "8.2 kHz", "12 kHz", "16 kHz", "27 kHz"};
+
+inline constexpr ControlDesc kParallelPassiveControls[] = {
+    {0, "B1 MODE", "Band 1 Mode", ControlFormat::Percent, true,
+     labels(kMppRackModeLabels)},
+    {1, "B1 FREQ", "Band 1 Frequency", ControlFormat::Percent, true,
+     labels(kMppRackLowLabels)},
+    {2, "B1 GAIN", "Band 1 Gain", ControlFormat::EqMppGainDb},
+    {3, "B2 MODE", "Band 2 Mode", ControlFormat::Percent, true,
+     labels(kMppRackModeLabels)},
+    {4, "B2 FREQ", "Band 2 Frequency", ControlFormat::Percent, true,
+     labels(kMppRackLmLabels)},
+    {5, "B2 GAIN", "Band 2 Gain", ControlFormat::EqMppGainDb},
+    {6, "B3 MODE", "Band 3 Mode", ControlFormat::Percent, true,
+     labels(kMppRackModeLabels)},
+    {7, "B3 FREQ", "Band 3 Frequency", ControlFormat::Percent, true,
+     labels(kMppRackHmLabels)},
+    {8, "B3 GAIN", "Band 3 Gain", ControlFormat::EqMppGainDb},
+    {9, "B4 MODE", "Band 4 Mode", ControlFormat::Percent, true,
+     labels(kMppRackModeLabels)},
+    {10, "B4 FREQ", "Band 4 Frequency", ControlFormat::Percent, true,
+     labels(kMppRackHiLabels)},
+    {11, "B4 GAIN", "Band 4 Gain", ControlFormat::EqMppGainDb},
+};
+
 inline constexpr ModuleDesc kModules[] = {
     {ModuleId::Off, "Off", "Off", "Empty slot", false, false, 0, 0, nullptr},
     {ModuleId::Eq4K, "4K EQ", "EQ", "Four-band console EQ", true, false, 0,
@@ -843,8 +1045,8 @@ inline constexpr ModuleDesc kModules[] = {
     {ModuleId::Eq510, "510 EQ", "EQ", "Fixed-band console EQ", false, false, 0,
      static_cast<int>(sizeof(kEq510Controls) / sizeof(kEq510Controls[0])),
      kEq510Controls},
-    {ModuleId::Pultec, "Pultec", "EQ", "Low/high boost and cut EQ", false,
-     false, 0,
+    {ModuleId::Pultec, "Passive Program", "EQ",
+     "Hardware-accurate passive boost/cut equaliser", true, false, 0,
      static_cast<int>(sizeof(kPultecControls) / sizeof(kPultecControls[0])),
      kPultecControls},
     {ModuleId::JcClassicLimiter, "Classic Limiter", "Dyn",
@@ -933,87 +1135,57 @@ inline constexpr ModuleDesc kModules[] = {
      "Peak, VU, spectrum, stereo, GR and loudness meter", false, false, 0,
      static_cast<int>(sizeof(kMeterControls) / sizeof(kMeterControls[0])),
      kMeterControls},
+    {ModuleId::EqGraphic10, "Graphic 10", "EQ",
+     "Ten-band graphic EQ with proportional Q and 2520 colour", true, false, 0,
+     static_cast<int>(sizeof(kGraphic10Controls) /
+                      sizeof(kGraphic10Controls[0])),
+     kGraphic10Controls},
+    {ModuleId::EqConsoleG, "Console G", "EQ",
+     "Four-band G-series console EQ with HPF/LPF", true, false, 0,
+     static_cast<int>(sizeof(kConsoleGControls) /
+                      sizeof(kConsoleGControls[0])),
+     kConsoleGControls},
+    {ModuleId::EqClassic3Band, "Classic 3-Band", "EQ",
+     "Three-band inductor EQ, HPF and optional input transformer", true, false,
+     0, static_cast<int>(sizeof(kClassic3BandControls) /
+                         sizeof(kClassic3BandControls[0])),
+     kClassic3BandControls},
+    {ModuleId::EqAirEq, "AIR EQ", "EQ",
+     "Fixed-band tone EQ with extended AIR shelf", true, false, 0,
+     static_cast<int>(sizeof(kAirEqControls) / sizeof(kAirEqControls[0])),
+     kAirEqControls},
+    {ModuleId::EqConsole4Band, "Console 4-Band", "EQ",
+     "Four-band parametric console EQ with HPF/LPF", true, false, 0,
+     static_cast<int>(sizeof(kConsole4BandControls) /
+                      sizeof(kConsole4BandControls[0])),
+     kConsole4BandControls},
+    {ModuleId::EqStepped3Band, "Stepped 3-Band", "EQ",
+     "Stepped proportional-Q console EQ with 2520 colour", true, false, 0,
+     static_cast<int>(sizeof(kStepped3BandControls) /
+                      sizeof(kStepped3BandControls[0])),
+     kStepped3BandControls},
+    {ModuleId::EqParallelPassive, "Parallel Passive", "EQ",
+     "Four parallel passive bands, Boost/Out/Cut", true, false, 0,
+     static_cast<int>(sizeof(kParallelPassiveControls) /
+                      sizeof(kParallelPassiveControls[0])),
+     kParallelPassiveControls},
 };
 
 static_assert(sizeof(kModules) / sizeof(kModules[0]) == kModuleCount,
               "module registry must cover every module id");
 
 inline constexpr const char* kModuleSources[kModuleCount] = {
-    "—",
-    "Suite Channel",
-    "Hearth Channel",
-    "Mastering Suite",
-    "Vocal Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Patina",
-    "Patina",
-    "Patina",
-    "Patina",
-    "Patina",
-    "Suite Channel",
-    "Drum Suite",
-    "Drum Suite",
-    "Vocal Suite",
-    "Mastering Suite",
-    "Bleed Out / Drum Suite",
-    "Brick / Mastering Suite",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Repair Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Space Suite",
-    "Hearth Channel",
-    "Adhesive",
-    "Comp Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Comp Suite",
-    "Adhesive",
-    "Ember",
-    "Trowel",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "JClones",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
-    "Suite Rack exclusive",
+    "—", "Suite Channel", "Hearth Channel", "Mastering Suite", "Vocal Suite", "Comp Suite", "Comp Suite", "Comp Suite",
+    "Comp Suite", "Comp Suite", "Patina", "Patina", "Patina", "Patina", "Patina", "Suite Channel",
+    "Drum Suite", "Drum Suite", "Vocal Suite", "Mastering Suite", "Bleed Out / Drum Suite", "Brick / Mastering Suite", "Suite Rack exclusive", "Suite Rack exclusive",
+    "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "Repair Suite",
+    "Space Suite", "Space Suite", "Space Suite", "Space Suite", "Space Suite", "Space Suite", "Space Suite", "Space Suite",
+    "Space Suite", "Space Suite", "Space Suite", "Space Suite", "Hearth Channel", "Adhesive", "Comp Suite", "Comp Suite",
+    "Comp Suite", "Comp Suite", "Adhesive", "Ember", "Trowel", "Suite Rack exclusive", "EQ Suite", "JClones",
+    "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones",
+    "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "Suite Rack exclusive",
+    "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "EQ Suite", "EQ Suite", "EQ Suite", "EQ Suite", "EQ Suite",
+    "EQ Suite", "EQ Suite",
 };
 
 constexpr bool moduleSourcesComplete() noexcept {

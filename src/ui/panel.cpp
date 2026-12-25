@@ -497,7 +497,8 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
     const ModuleDesc* module = moduleDesc(type);
     const bool meterModule = type == static_cast<int>(ModuleId::Meter);
     const bool sliders =
-        type == static_cast<int>(ModuleId::MultibandComp);
+        type == static_cast<int>(ModuleId::MultibandComp) ||
+        moduleDesc(type)->controlCount > 10;
     const double cx1 = x + 38, cx2 = x + 105;
     auto slider = [&](uint32_t param, double sy, const char* label,
                       int moduleControl, int steps) {
@@ -1499,12 +1500,16 @@ void Panel::drawKnob(cairo_t* cr, const Widget& w, const Shared& shared,
   cairo_move_to(cr, w.x + std::cos(a) * w.r * 0.2, w.y + std::sin(a) * w.r * 0.2);
   cairo_line_to(cr, w.x + std::cos(a) * w.r * 0.65, w.y + std::sin(a) * w.r * 0.65);
   cairo_stroke(cr);
-  const double labelY = w.labelBelow ? w.y + w.r * 1.5 + 20
-                                     : w.y - w.r * 1.5 - (w.compact ? 9.0 : 16.0);
+  // Compact knobs sit in dense rows: keep the label hug the knob top and
+  // the value just below the rim so a 68 px row pitch never overlaps the
+  // neighbouring row's text.
+  const double labelY = w.labelBelow
+                            ? w.y + w.r * 1.5 + 20
+                            : w.y - w.r - (w.compact ? 8.0 : 24.0);
   text(cr, w.label, w.x, labelY, w.compact ? 8.5 : 10.0, 1,
        kText.r, kText.g, kText.b);
   const std::string val = formatParamValue(shared, w.param, value);
-  text(cr, val.c_str(), w.x, w.y + w.r + (w.compact ? 11.0 : 15.0),
+  text(cr, val.c_str(), w.x, w.y + w.r + (w.compact ? 9.0 : 15.0),
        w.compact ? 8.5 : 8.5, 1, st.accent.r, st.accent.g, st.accent.b);
 }
 
