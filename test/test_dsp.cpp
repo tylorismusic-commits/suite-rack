@@ -236,6 +236,7 @@ int main() {
         static_cast<int>(ModuleId::EqConsole4Band),
         static_cast<int>(ModuleId::EqStepped3Band),
         static_cast<int>(ModuleId::EqParallelPassive),
+        static_cast<int>(ModuleId::Channel4Comp),
   };
   for (float rate : {48000.0f, 96000.0f}) {
     const int sweepN = rate > 48000.0f ? 24000 : n;
@@ -677,6 +678,38 @@ int main() {
       maxGr = std::max(maxGr, m.slotMeter[1].grDb);
     }
     check(maxGr > 0.3f, "meter shows gain reduction from earlier slots");
+  }
+
+  {
+    // Channel 4 Comp: console channel VCA behaviour through the rack engine.
+    Engine e;
+    e.prepare(sr);
+    Controls c;
+    for (int slot = 0; slot < kSlotCount; ++slot)
+      c.slot[slot].type = static_cast<int>(ModuleId::Off);
+    c.slot[0].type = static_cast<int>(ModuleId::Channel4Comp);
+    for (int k = 0; k < kRackControlCount; ++k)
+      c.slot[0].c[k] =
+          static_cast<float>(defaultControlValue(ModuleId::Channel4Comp, k));
+    c.slot[0].c[0] = 1.0f;   // infinity:1
+    c.slot[0].c[1] = 0.85f;  // low threshold
+    c.slot[0].c[3] = 1.0f;   // FAST ATTK on
+    e.setControls(c);
+    std::vector<float> l(n), r(n);
+    for (int i = 0; i < n; ++i)
+      l[i] = r[i] = 0.5f * std::sin(2.0f * 3.14159265f * 500.0f * i / sr);
+    Meters m;
+    e.process(l.data(), r.data(), n, m);
+    check(finite(l), "Channel 4 Comp stays finite");
+    check(m.slotGrDb[0] > 3.0f, "Channel 4 Comp applies channel compression");
+
+    // Default FAST ATTK / REL off: toggles map correctly.
+    c.slot[0].c[0] = 0.0f;  // 1:1
+    c.slot[0].c[1] = 1.0f;  // lowest threshold
+    e.setControls(c);
+    auto u = l;
+    e.process(u.data(), r.data(), n, m);
+    check(m.slotGrDb[0] < 0.05f, "Channel 4 Comp 1:1 does not compress");
   }
 
   std::printf("%d failure(s)\n", fails);

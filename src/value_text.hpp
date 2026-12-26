@@ -321,6 +321,23 @@ inline std::string formatControlValue(const ModuleDesc& module,
     case ControlFormat::HybridHighAtten:
       std::snprintf(buf, sizeof(buf), "%.1f dB", -18.0f * v);
       return buf;
+    case ControlFormat::Channel4Ratio: {
+      const float slope = std::clamp(v, 0.0f, 1.0f);
+      if (slope >= 0.985f) return "\u221e:1";
+      std::snprintf(buf, sizeof(buf), "%.1f:1", 1.0f / (1.0f - slope));
+      return buf;
+    }
+    case ControlFormat::Channel4ThresholdDb:
+      std::snprintf(buf, sizeof(buf), "%+.1f dB", 4.0f - 30.0f * v);
+      return buf;
+    case ControlFormat::Channel4ReleaseMs: {
+      const double ms = 100.0 * std::pow(40.0, std::clamp(v, 0.0f, 1.0f));
+      if (ms < 1000.0)
+        std::snprintf(buf, sizeof(buf), "%.0f ms", ms);
+      else
+        std::snprintf(buf, sizeof(buf), "%.2f s", ms / 1000.0);
+      return buf;
+    }
     case ControlFormat::L2ReleaseMs: {
       const double ms = std::pow(10.0, 5.0 * static_cast<double>(v) - 5.0) * 1000.0;
       if (ms < 10.0)
@@ -697,6 +714,7 @@ inline bool isMillisecondFormat(ControlFormat format) {
     case ControlFormat::ReleaseMs:
     case ControlFormat::L2ReleaseMs:
     case ControlFormat::AttackShortMs:
+    case ControlFormat::Channel4ReleaseMs:
       return true;
     default:
       return false;
@@ -781,6 +799,14 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
 
   double v = 0.0;
   std::string suffix;
+  // Channel 4 Comp ratios: "inf", "infinity", "max" map to the top of the
+  // continuous 1:1..infinity:1 slope.
+  if (desc && desc->format == ControlFormat::Channel4Ratio &&
+      (text == "inf" || text == "infinity" || text == "max" ||
+       text == "\u221e" || text == "\u221e:1")) {
+    *out = 1.0;
+    return true;
+  }
   if (desc && module && id >= P_SLOT0_TYPE) {
     const int slot = static_cast<int>((id - P_SLOT0_TYPE) / kSlotStride);
     if (parseNumberText(text, &v, &suffix)) {
@@ -849,6 +875,15 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
         v = static_cast<double>(best) / 8.0;
         break;
       }
+      case ControlFormat::Channel4Ratio:
+        v = v >= 100.0 ? 1.0 : 1.0 - 1.0 / std::max(v, 1.0);
+        break;
+      case ControlFormat::Channel4ThresholdDb:
+        v = (4.0 - v) / 30.0;
+        break;
+      case ControlFormat::Channel4ReleaseMs:
+        v = std::log(std::max(v, 100.0) / 100.0) / std::log(40.0);
+        break;
       case ControlFormat::AttackMs: {
         if (module && (module->model == 0 || module->model == 1)) {
           const double step =

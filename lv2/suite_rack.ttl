@@ -95,7 +95,7 @@
         lv2:name "Module" ;
         lv2:default 1 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -178,7 +178,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot1> ;
     ] ,
     [
@@ -342,7 +343,7 @@
         lv2:name "Module" ;
         lv2:default 5 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -425,7 +426,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot2> ;
     ] ,
     [
@@ -589,7 +591,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -672,7 +674,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot3> ;
     ] ,
     [
@@ -836,7 +839,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -919,7 +922,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot4> ;
     ] ,
     [
@@ -1083,7 +1087,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -1166,7 +1170,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot5> ;
     ] ,
     [
@@ -1330,7 +1335,7 @@
         lv2:name "Module" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 81 ;
+        lv2:maximum 82 ;
         lv2:portProperty lv2:integer ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
             [ rdf:value 1 ; rdfs:label "4K EQ" ] ,
@@ -1413,7 +1418,8 @@
             [ rdf:value 78 ; rdfs:label "AIR EQ" ] ,
             [ rdf:value 79 ; rdfs:label "Console 4-Band" ] ,
             [ rdf:value 80 ; rdfs:label "Stepped 3-Band" ] ,
-            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ;
+            [ rdf:value 81 ; rdfs:label "Parallel Passive" ] ,
+            [ rdf:value 82 ; rdfs:label "Channel 4 Comp" ] ;
         pg:group <https://github.com/tylorismusic-commits/suite-rack#slot6> ;
     ] ,
     [

@@ -379,6 +379,12 @@ int main(int argc, char** argv) {
   state.browserSlot = -1;
   state.browserCategory = 0;
   state.browserPresetFilter = false;
+  applyModuleDefaults(s, 1, static_cast<int>(ModuleId::Channel4Comp));
+  applyModuleDefaults(s, 2, static_cast<int>(ModuleId::CompVCA));
+  state.selectedSlot = 1;
+  s.slotGrDb[1].store(5.5f);
+  panel.draw(cr, s, state);
+  cairo_surface_write_to_png(surf, (out + "/rack-channel4comp.png").c_str());
   state.aboutOpen = true;
   panel.draw(cr, s, state);
   cairo_surface_write_to_png(surf, (out + "/rack-about.png").c_str());

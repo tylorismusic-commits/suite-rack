@@ -341,6 +341,19 @@ inline hdsp::modules::ModernLimiterControls modernLimiterControlsFrom(
   return out;
 }
 
+inline hdsp::modules::Channel4CompControls channel4CompControlsFrom(
+    const SlotControls& c) noexcept {
+  hdsp::modules::Channel4CompControls out;
+  out.ratio = c.c[0];
+  out.threshold = c.c[1];
+  out.release = c.c[2];
+  out.fastAttack = c.c[3] > 0.5f;
+  out.autoRelease = c.c[4] > 0.5f;
+  out.enabled = true;
+  out.makeup = 0.5f;
+  return out;
+}
+
 inline hdsp::modules::LMC1Controls lmc1ControlsFrom(
     const SlotControls& c) noexcept {
   hdsp::modules::LMC1Controls out;

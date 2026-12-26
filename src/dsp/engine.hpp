@@ -54,6 +54,7 @@ public:
     for (auto& da : daTube_) da.prepare(sr_);
     for (auto& fat : fattener_) fat.prepare(sr_);
     for (auto& ac1 : ac1_) ac1.prepare(sr_);
+    for (auto& c4 : channel4Comp_) c4.prepare(sr_);
     for (auto& lmc : lmc1_) lmc.prepare(sr_);
     for (auto& modern : modernLimiter_) modern.prepare(sr_);
     for (auto& hyrax : hyrax_) hyrax.prepare(sr_);
@@ -118,6 +119,7 @@ public:
       daTube_[i].setControls(daTubeControlsFrom(c.slot[i]));
       fattener_[i].setControls(fattenerControlsFrom(c.slot[i]));
       ac1_[i].setControls(ac1ControlsFrom(c.slot[i]));
+      channel4Comp_[i].setControls(channel4CompControlsFrom(c.slot[i]));
       lmc1_[i].setControls(lmc1ControlsFrom(c.slot[i]));
       modernLimiter_[i].setControls(modernLimiterControlsFrom(c.slot[i]));
       hyrax_[i].setControls(hyraxControlsFrom(c.slot[i]));
@@ -234,6 +236,9 @@ public:
           case ModuleId::JcAC1:
             ac1_[s].process(l, r);
             gr = ac1_[s].lastGrDb();
+            break;
+          case ModuleId::Channel4Comp:
+            gr = channel4Comp_[s].process(l, r);
             break;
           case ModuleId::JcLMC1:
             lmc1_[s].process(l, r);
@@ -464,6 +469,7 @@ public:
     for (auto& da : daTube_) da.reset();
     for (auto& fat : fattener_) fat.reset();
     for (auto& ac1 : ac1_) ac1.reset();
+    for (auto& c4 : channel4Comp_) c4.reset();
     for (auto& lmc : lmc1_) lmc.reset();
     for (auto& modern : modernLimiter_) modern.reset();
     for (auto& hyrax : hyrax_) hyrax.reset();
@@ -547,6 +553,7 @@ private:
   hdsp::modules::DaTube daTube_[kSlotCount];
   hdsp::modules::Fattener fattener_[kSlotCount];
   hdsp::modules::AC1 ac1_[kSlotCount];
+  hdsp::modules::Channel4Comp channel4Comp_[kSlotCount];
   hdsp::modules::LMC1 lmc1_[kSlotCount];
   hdsp::modules::ModernLimiter modernLimiter_[kSlotCount];
   hdsp::modules::Hyrax hyrax_[kSlotCount];

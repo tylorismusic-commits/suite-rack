@@ -89,6 +89,7 @@ enum class ModuleId : int {
   EqConsole4Band,
   EqStepped3Band,
   EqParallelPassive,
+  Channel4Comp,
   Count
 };
 
@@ -111,6 +112,7 @@ inline constexpr const char* kModuleLabels[] = {
     "Bloom",     "RS-124",   "CL-1B",   "DuTape",   "VBL",      "L2",       "O3",       "Hybrid EQ", "Custom EQ", "MB Comp",
     "Meter",     "Graphic 10", "Console G", "Classic 3-Band", "AIR EQ",
     "Console 4-Band", "Stepped 3-Band", "Parallel Passive",
+    "Channel 4 Comp",
 };
 
 static_assert(sizeof(kModuleLabels) / sizeof(kModuleLabels[0]) == kModuleCount,
@@ -158,7 +160,8 @@ inline constexpr bool moduleIsComp(int id) noexcept {
          id == static_cast<int>(ModuleId::CompDigital) ||
          id == static_cast<int>(ModuleId::CompMolot) ||
          id == static_cast<int>(ModuleId::CompRed) ||
-         id == static_cast<int>(ModuleId::MultibandComp);
+         id == static_cast<int>(ModuleId::MultibandComp) ||
+         id == static_cast<int>(ModuleId::Channel4Comp);
 }
 
 inline constexpr bool moduleIsColour(int id) noexcept {
@@ -194,7 +197,8 @@ inline constexpr bool moduleHasGr(int id) noexcept {
          id == static_cast<int>(ModuleId::JcCL1B) ||
          id == static_cast<int>(ModuleId::JcVBL) ||
          id == static_cast<int>(ModuleId::JcL2) ||
-         id == static_cast<int>(ModuleId::JcO3);
+         id == static_cast<int>(ModuleId::JcO3) ||
+         id == static_cast<int>(ModuleId::Channel4Comp);
 }
 
 // All controls are normalised to 0..1. The module descriptor maps them to
@@ -815,6 +819,15 @@ constexpr double defaultControlValue(ModuleId id, int control) noexcept {
         case 5: return 0.500;  // High mid 0 dB
         case 6: return 0.500;  // High 12 kHz
         case 7: return 0.500;  // High 0 dB
+        default: return 0.50;
+      }
+    case ModuleId::Channel4Comp:
+      switch (control) {
+        case 0: return 0.75;  // Ratio 4:1
+        case 1: return 0.50;  // Threshold -11 dB
+        case 2: return 0.50;  // Release 632 ms
+        case 3: return 0.00;  // FAST ATTK off
+        case 4: return 0.00;  // REL off
         default: return 0.50;
       }
     case ModuleId::Meter:

@@ -46,6 +46,8 @@ standalone plugins remain the full versions.
 
 ![Suite Rack — compressor family](docs/rack-comp-family.png)
 
+![Suite Rack — Channel 4 Comp](docs/rack-channel4comp.png)
+
 ![Suite Rack — Comp Suite models](docs/rack-comp-suite.png)
 
 ![Suite Rack — complete compressor family](docs/rack-comp-complete.png)
@@ -113,6 +115,8 @@ standalone plugins remain the full versions.
 **From the Suite:**
 
 - **Comp Suite** — Clean, Easy, 76Blue, 76Black, 2A, 3A, Xpress, VCA, Molot, Red
+  plus **Channel 4 Comp**, the console channel VCA compressor (soft knee,
+  1:1..infinity:1, +4..-26 dB threshold, 0.1..4 s release, REL and FAST ATTK)
 - **Patina** — Valve, Console, Bus, Tape, Transformer
 - **Space Suite** — Plate, Room, Hall, Spring, Digital/Tape/Analog/Ping-Pong
   Delay, Chorus, Flanger, Phaser, Dimension
@@ -217,6 +221,7 @@ the 500-series format; Cleanup is the lightweight repair representative.
   four modulation modules, Hearth Comp, Glue, Xpress, Digital, Molot, Red,
   Reel, Ember, Tame, 510 EQ, Passive Program, Graphic 10, Console G, Classic
   3-Band, AIR EQ, Console 4-Band, Stepped 3-Band, Parallel Passive,
+  Channel 4 Comp,
   Classic Limiter, Tape Head, Tube Driver,
   DaTube, Fattener, AC-1, LMC-1, Modern Limiter, Hyrax, RS-124, CL-1B, DuTape,
   VBL, L2, O3, Bloom, Hybrid EQ and Custom EQ.

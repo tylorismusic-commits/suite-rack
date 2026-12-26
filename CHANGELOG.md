@@ -2,6 +2,12 @@
 
 ## 0.54.0 — 2026-12-25
 
+- New **Channel 4 Comp** compressor module: the console channel VCA
+  compressor from hearth-dsp (`Channel4Comp`) with a soft knee, RMS-weighted
+  stereo-linked detector, continuous 1:1..infinity:1 ratio, +4..-26 dB
+  threshold, 0.1..4 s release, program-dependent REL auto release and
+  FAST ATTK (3 ms / 30 ms), and no make-up stage.  Charcoal 500-series face
+  with grey knobs and pale FAST ATTK / REL buttons.
 - Integrated the eight EQ Suite hardware-accurate EQ models as rack modules:
   Graphic 10, Passive Program, Console G, Classic 3-Band, AIR EQ, Console
   4-Band, Stepped 3-Band and Parallel Passive (sources shown as EQ Suite in the

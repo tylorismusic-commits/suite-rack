@@ -121,6 +121,9 @@ enum class ControlFormat {
   Eq88Q,
   Eq88Hpf,
   Eq88Lpf,
+  Channel4Ratio,
+  Channel4ThresholdDb,
+  Channel4ReleaseMs,
 };
 
 struct ControlDesc {
@@ -352,6 +355,14 @@ inline constexpr ControlDesc kJcModernLimiterControls[] = {
 inline constexpr const char* kTapeColorLabels[] = {"Normal", "Medium",
                                                    "Bright"};
 inline constexpr const char* kAC1ModeLabels[] = {"AC1", "AC101"};
+
+inline constexpr ControlDesc kChannel4CompControls[] = {
+    {0, "RATIO", "Ratio", ControlFormat::Channel4Ratio},
+    {1, "THRESH", "Threshold", ControlFormat::Channel4ThresholdDb},
+    {2, "RELEASE", "Release", ControlFormat::Channel4ReleaseMs},
+    {3, "FAST ATTK", "Fast Attack", ControlFormat::Percent, false, {}, true},
+    {4, "REL", "Auto Release", ControlFormat::Percent, false, {}, true},
+};
 
 inline constexpr ControlDesc kJcLMC1Controls[] = {
     {0, "INPUT", "Input", ControlFormat::WideGainDb},
@@ -1169,6 +1180,12 @@ inline constexpr ModuleDesc kModules[] = {
      static_cast<int>(sizeof(kParallelPassiveControls) /
                       sizeof(kParallelPassiveControls[0])),
      kParallelPassiveControls},
+    {ModuleId::Channel4Comp, "Channel 4 Comp", "Comp",
+     "Console channel VCA compressor with soft knee, REL and FAST ATTK", false,
+     true, 0,
+     static_cast<int>(sizeof(kChannel4CompControls) /
+                      sizeof(kChannel4CompControls[0])),
+     kChannel4CompControls},
 };
 
 static_assert(sizeof(kModules) / sizeof(kModules[0]) == kModuleCount,
@@ -1185,7 +1202,7 @@ inline constexpr const char* kModuleSources[kModuleCount] = {
     "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones",
     "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "JClones", "Suite Rack exclusive",
     "Suite Rack exclusive", "Suite Rack exclusive", "Suite Rack exclusive", "EQ Suite", "EQ Suite", "EQ Suite", "EQ Suite", "EQ Suite",
-    "EQ Suite", "EQ Suite",
+    "EQ Suite", "EQ Suite", "Suite Channel",
 };
 
 constexpr bool moduleSourcesComplete() noexcept {

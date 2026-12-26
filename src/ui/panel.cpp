@@ -278,6 +278,11 @@ ModuleStyle styleFor(int type) {
     case ModuleId::JcBloom:
       return {{0.19, 0.12, 0.20}, {0.34, 0.22, 0.38},
               {0.92, 0.60, 0.98}, {0.94, 0.90, 0.94}};
+    case ModuleId::Channel4Comp:
+      // 500-series console channel dynamics: charcoal face, grey knobs,
+      // white pointers and pale grey buttons.
+      return {{0.245, 0.25, 0.26}, {0.14, 0.145, 0.155},
+              {0.86, 0.88, 0.90}, {0.86, 0.88, 0.90}};
     case ModuleId::JcRS124:
       return {{0.11, 0.13, 0.12}, {0.24, 0.28, 0.24},
               {0.72, 0.86, 0.62}, {0.90, 0.93, 0.86}};
