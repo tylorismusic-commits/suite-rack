@@ -11,6 +11,12 @@ if(NOT _suite_version)
   message(FATAL_ERROR "could not read the version from src/version.hpp")
 endif()
 project(suite_rack VERSION ${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3} LANGUAGES CXX)
+# Generate the macOS CLAP bundle plist from the same project version the AU/VST3
+# wrappers and the plug-in descriptor use, so a version bump cannot leave the
+# CLAP bundle advertising an old version and hosts caching the old binary.
+configure_file("${CMAKE_SOURCE_DIR}/packaging/macos/Info.plist"
+               "${CMAKE_BINARY_DIR}/Info.plist.generated" @ONLY)
+
 
 
 set(CMAKE_CXX_STANDARD 17)
@@ -133,13 +139,13 @@ add_custom_target(suite_rack_bundle ALL
           "$<TARGET_FILE:suite_rack>"
           "${RACK_CLAP_BUNDLE}/Contents/MacOS/SuiteRack"
   COMMAND ${CMAKE_COMMAND} -E copy
-          "${CMAKE_SOURCE_DIR}/packaging/macos/Info.plist"
+          "${CMAKE_BINARY_DIR}/Info.plist.generated"
           "${RACK_CLAP_BUNDLE}/Contents/Info.plist"
   COMMAND ${CMAKE_COMMAND} -E make_directory
           "${RACK_CLAP_BUNDLE}/Contents/Resources/SuiteRack.resources"
   COMMAND ${CMAKE_COMMAND} -E copy_if_different ${RACK_RESOURCE_FILES}
           "${RACK_CLAP_BUNDLE}/Contents/Resources/SuiteRack.resources/"
-  DEPENDS suite_rack ${RACK_RESOURCE_FILES})
+  DEPENDS suite_rack ${RACK_RESOURCE_FILES} "${CMAKE_BINARY_DIR}/Info.plist.generated")
 if(DYLIBBUNDLER)
   add_custom_command(TARGET suite_rack_bundle POST_BUILD
     COMMAND "${DYLIBBUNDLER}" -od -b

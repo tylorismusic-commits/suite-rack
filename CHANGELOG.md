@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.54.1 — 2027-01-02
+
+- Fixed the macOS CLAP bundle's Info.plist, which was still hard-coded to
+  0.52.0 while the plug-in and wrappers were 0.54.0. Hosts cached the old CLAP
+  bundle and kept showing the pre-Channel 4 Comp/EQ Suite version. The plist is
+  now generated from `src/version.hpp` at configure time and the bundle
+  version is 0.54.1.
+
 ## 0.54.0 — 2026-12-25
 
 - New **Channel 4 Comp** compressor module: the console channel VCA
